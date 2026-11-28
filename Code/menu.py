@@ -34,7 +34,7 @@ class MainMenu(Menu):
             self.game.display.fill(self.game.BLACK)
             self.game.draw_text('The Decay of Boros', 70, self.game.DISPLAY_W / 2, self.game.DISPLAY_H / 2 - 90)
             self.game.draw_text("Jogar", 30, self.startx, self.starty)
-            self.game.draw_text("Opcoes", 30, self.optionsx, self.optionsy)
+            self.game.draw_text("Controles", 30, self.optionsx, self.optionsy)
             self.game.draw_text("Creditos", 30,self.creditsx, self.creditsy)
             self.draw_cursor()
             self.blit_screen()
@@ -74,39 +74,26 @@ class MainMenu(Menu):
             self.run_display = False
 
 class OptionsMenu(Menu):
-    def __init__(self, game):
-        Menu.__init__(self, game)
-        self.state = 'Volume'
-        self.volx, self.voly = self.mid_w, self.mid_h + 40
-        self.controlsx, self.controlsy = self.mid_w, self.mid_h + 90
-        self.cursor_rect.midtop = (self.volx + self.offset, self.voly)
-
     def display_menu(self):
         self.run_display = True
         while self.run_display:
             self.game.check_events()
-            self.check_input()
-            self.game.display.fill((0, 0, 0))
-            self.game.draw_text('Opcoes', 60, self.game.DISPLAY_W / 2, self.game.DISPLAY_H / 2 - 30)
-            self.game.draw_text("Volume", 20, self.volx, self.voly)
-            self.game.draw_text("Controles", 20, self.controlsx, self.controlsy)
-            self.draw_cursor()
+            if self.game.BACK_KEY or self.game.START_KEY:
+                self.game.curr_menu = self.game.main_menu
+                self.run_display = False
+            self.game.display.fill(self.game.BLACK)
+            self.game.draw_text('Controles', 50, self.mid_w, self.mid_h - 180)
+            rows = (
+                'Mapa: A/D ou setas para navegar; Espaco para entrar',
+                'Fase: A/D ou setas para andar; W ou Espaco para pular',
+                'Segure Shift esquerdo enquanto anda para correr',
+                'K para atacar; Esc para voltar ao menu',
+                'Enter ou Esc para fechar esta tela',
+            )
+            for index, row in enumerate(rows):
+                self.game.draw_text(row, 15, self.mid_w, self.mid_h - 85 + 42 * index)
             self.blit_screen()
 
-    def check_input(self):
-        if self.game.BACK_KEY:
-            self.game.curr_menu = self.game.main_menu
-            self.run_display = False
-        elif self.game.UP_KEY or self.game.DOWN_KEY:
-            if self.state == 'Volume':
-                self.state = 'Controles'
-                self.cursor_rect.midtop = (self.controlsx + self.offset, self.controlsy)
-            elif self.state == 'Controles':
-                self.state = 'Volume'
-                self.cursor_rect.midtop = (self.volx + self.offset, self.voly)
-        elif self.game.START_KEY:
-            # TO-DO: Create a Volume Menu and a Controls Menu
-            pass
 
 class CreditsMenu (Menu):
     def __init__(self, game):
