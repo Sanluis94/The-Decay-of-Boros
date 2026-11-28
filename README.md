@@ -1,18 +1,16 @@
-# The-Decay-of-Boros
+# The Decay of Boros
 
-How to run the game:
+A keyboard-driven 2D platform game built with Python and Pygame.
 
-In the folder "Code" you can fid the .exe file to run the game
+## Run from source
 
-Controls:
+Use Python 3.10–3.12 and run the following from the repository root:
 
-AD or the arrow keys <-- and --> to move;
-W, up key or space to jump;
-Shift to run;
-K to shoot;
-Esc to return to the main menu;
+```sh
+python -m pip install -r requirements.txt
+python Code/main.py
+```
 
-Notes:
+Use Up/Down and Enter in the main menu, or choose **Controles** to see the full keyboard guide. On the overworld map, use A/D or Left/Right to select a level and Space to enter. Use Enter to continue from a story screen. In a level, move with A/D or Left/Right, jump with Space/W/Up, hold Left Shift while moving to run, and attack with K. Escape returns to the main menu.
 
-The options button is only merely illustrative, it doesn't really has any functionality;
-The game doesn't save your progress after you close it, so you always have to restart from the first level
+The source uses the artwork, fonts and level layouts checked in alongside it. These instructions do not rebuild the existing executable.
