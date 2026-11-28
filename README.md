@@ -15,7 +15,7 @@ Use Up/Down and Enter in the main menu, or choose **Controles** to see the full 
 
 The source uses the artwork, fonts and level layouts checked in alongside it. These instructions do not rebuild the existing executable.
 
-If you are on Windows, a historical build is checked in as `Code/The decay of Boros.exe`. It does not contain the fixes in the current Python source. The game does not persist progress after quitting.
+If you are on Windows, a historical build is checked in as `Code/The decay of Boros.exe`. It does not contain the fixes in the current Python source. The source version saves unlocked chapters locally and resumes at the newest one. It does not save mid-level. To reset the campaign, remove `decay-of-boros/progress.json` from Local AppData on Windows or from your XDG data folder (normally `~/.local/share`) elsewhere. A defeat returns you to the map without locking chapters you earned.
 
 ## Smoke tests
 

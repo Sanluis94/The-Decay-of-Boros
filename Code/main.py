@@ -10,14 +10,16 @@ from UI import UI
 from menu import *
 from text import *
 from UI import Screen_Text
+from progress import default_path, load_progress, save_progress
 
 class Game:
-    def __init__(self, screen):
+    def __init__(self, screen, progress_path=None):
         self.display_surface = screen
-        self.max_level = 3
+        self.progress_path = progress_path
+        self.max_level = load_progress(progress_path, max(levels)) if progress_path is not None else 0
         self.max_health = 100
         self.cur_health = 100
-        self.overworld = Overworld(3,self.max_level,self.display_surface,self.create_level,self.create_text,self.display_text)
+        self.overworld = Overworld(self.max_level,self.max_level,self.display_surface,self.create_level,self.create_text,self.display_text)
         self.status = 'overworld'
 
         self.ui = UI(screen)
@@ -29,7 +31,9 @@ class Game:
 
     def create_overworld(self,current_level,new_max_level):
         if new_max_level > self.max_level:
-            self.max_level = new_max_level
+            self.max_level = min(new_max_level, max(levels))
+            if self.progress_path is not None:
+                save_progress(self.progress_path, self.max_level)
         self.overworld = Overworld(current_level,self.max_level,self.display_surface,self.create_level,self.create_text,self.display_text)
         self.status = 'overworld'
 
@@ -45,10 +49,8 @@ class Game:
 
     def check_game_over(self):
         if self.cur_health <= 0:
-            self.cur_health = 100
-            self.max_level = 0
-            self.overworld = Overworld(0,self.max_level,self.display_surface,self.create_level,self.create_text,self.display_text)
-            self.status = 'overworld'
+            self.cur_health = self.max_health
+            self.create_overworld(self.level.current_level, self.max_level)
 
     def run(self):
         if self.status == 'overworld':
@@ -127,7 +129,7 @@ def main():
     try:
         screen = pygame.display.set_mode((screen_width, screen_height))
         pygame.display.set_caption('The Decay of Boros')
-        session = menu(screen, Game(screen))
+        session = menu(screen, Game(screen, default_path()))
         while session.running:
             session.curr_menu.display_menu()
             session.game_loop()
