@@ -11,6 +11,12 @@ python -m pip install -r requirements.txt
 python Code/main.py
 ```
 
-Use Up/Down and Enter in the main menu, or choose **Controles** to see the full keyboard guide. On the overworld map, use A/D or Left/Right to select a level and Space to enter. Use Enter to continue from a story screen. In a level, move with A/D or Left/Right, jump with Space/W/Up, hold Left Shift while moving to run, and attack with K. Escape returns to the main menu.
+Use Up/Down and Enter in the main menu, or choose **Controles** to see the full keyboard guide. On the overworld map, use A/D or Left/Right to select a level and Space to enter. Use Enter to continue from a story screen. In a level, move with A/D or Left/Right, jump with Space/W/Up, hold Left Shift while moving to run, and shoot with K. Escape returns to the main menu.
 
 The source uses the artwork, fonts and level layouts checked in alongside it. These instructions do not rebuild the existing executable.
+
+If you are on Windows, a historical build is checked in as `Code/The decay of Boros.exe`. It does not contain the fixes in the current Python source. The game does not persist progress after quitting.
+
+## Smoke tests
+
+Run `python -m unittest discover -s tests` from the repository root. The tests use SDL's dummy drivers and do not need a graphical display or speakers.
