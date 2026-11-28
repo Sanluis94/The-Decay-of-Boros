@@ -162,28 +162,23 @@ class Level:
     
 
     def check_death(self):
-       if self.player.sprite.rect.top > screen_height:
-        self.create_overworld(self.current_level,0)
+        if self.player.sprite.rect.top > screen_height:
+            self.create_overworld(self.current_level, 0)
+            return True
+        return False
 
     def check_win(self):
-        if pygame.sprite.spritecollide(self.player.sprite,self.goal,False):
-            self.create_overworld(self.current_level,self.new_max_level)
+        if pygame.sprite.spritecollide(self.player.sprite, self.goal, False):
+            self.create_overworld(self.current_level, self.new_max_level)
+            return True
+        return False
 
-    def check_enemy_collision(self,enemy):
-        enemy_collisions = pygame.sprite.spritecollide(self.player.sprite,enemy,False)
-
-        if enemy_collisions:
-            for enemy in enemy_collisions:
-                for enemy in enemy_collisions:
-                    enemy_center = enemy.rect.centery
-                    enemy_top = enemy.rect.top
-                    player_bottom = self.player.sprite.rect.bottom
-                    if enemy_top < player_bottom < enemy_center:
-                        self.player.sprite.direction.y = -15
-                        self.player.sprite.get_damage()
-                    else:
-                        self.player.sprite.get_damage()              
- 
+    def check_enemy_collision(self, enemies):
+        player = self.player.sprite
+        for enemy in pygame.sprite.spritecollide(player, enemies, False):
+            if enemy.rect.top < player.rect.bottom < enemy.rect.centery:
+                player.direction.y = -15
+            player.get_damage()
 
     def run(self):      
 
@@ -212,8 +207,8 @@ class Level:
         self.goal.update(self.world_shift)
         self.goal.draw(self.display_surface)
 
-        self.check_death()
-        self.check_win()
+        if self.check_death() or self.check_win():
+            return
 
         self.check_enemy_collision(self.enemies_sprites)
         self.check_enemy_collision(self.dragon_sprites)

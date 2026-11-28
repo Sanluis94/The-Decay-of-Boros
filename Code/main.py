@@ -19,30 +19,29 @@ class Game:
         self.max_level = load_progress(progress_path, max(levels)) if progress_path is not None else 0
         self.max_health = 100
         self.cur_health = 100
-        self.overworld = Overworld(self.max_level,self.max_level,self.display_surface,self.create_level,self.create_text,self.display_text)
+        self.overworld = Overworld(self.max_level,self.max_level,self.display_surface,self.create_text)
         self.status = 'overworld'
 
         self.ui = UI(screen)
         self.text_over = Screen_Text(screen)
 
     def create_level(self,current_level):
+        self.cur_health = self.max_health
         self.level = Level(current_level,self.display_surface,self.create_overworld,self.change_health)
         self.status = 'level'
 
     def create_overworld(self,current_level,new_max_level):
         if new_max_level > self.max_level:
             self.max_level = min(new_max_level, max(levels))
+            current_level = self.max_level
             if self.progress_path is not None:
                 save_progress(self.progress_path, self.max_level)
-        self.overworld = Overworld(current_level,self.max_level,self.display_surface,self.create_level,self.create_text,self.display_text)
+        self.overworld = Overworld(current_level,self.max_level,self.display_surface,self.create_text)
         self.status = 'overworld'
 
     def create_text(self,current_level):
         self.text = Text(current_level,self.display_surface,self.create_level)
         self.status = 'text'
-
-    def display_text(self):
-        self.display = Text(self.display_surface)
 
     def change_health(self,amount):
         self.cur_health = max(0, min(self.max_health, self.cur_health + amount))
@@ -67,6 +66,8 @@ class Game:
             self.text.run()
         else:
             self.level.run()
+            if self.status != 'level':
+                return
             self.ui.show_health(self.cur_health,self.max_health)
             self.check_game_over()
 

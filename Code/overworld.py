@@ -29,13 +29,11 @@ class Icon(pygame.sprite.Sprite):
         self.rect.center = self.pos
 
 class Overworld:
-    def __init__(self,start_level,max_level,surface,create_level,create_text,display_text):
+    def __init__(self,start_level,max_level,surface,create_text):
 
         self.display_surface = surface
         self.max_level = max_level
         self.current_level = start_level
-        self.create_level = create_level
-        self.display_text = display_text
         self.create_text = create_text
 
         self.moving = False
