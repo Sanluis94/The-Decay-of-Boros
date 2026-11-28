@@ -1,8 +1,8 @@
-texto0 = '                  Bem-vindo ao Tutorial\n\nEstá é a Região de Boros e ela passa por uma terrível crise, conhecida como "Crise da Meia-Vida". A região e capital de Boros depende do equilibrio de suas cidades satelites, com o desequilibrio das mesmas, a região inteira esta colapsando. Então o cavalo engenheiro químico Geraldo está determinado a trazer o equilibrio e salvar a região de Boros.\n\nPressione Enter para continuar'
-texto1 = '                  Level 1-1\n\nDecidido á salvar a cidade Boros, o cavalo Geraldo parte em sua jornada á primeira cidade satelite chamada Tesla, a principal fonte de energia elétrica da região inteira de boros. Em seu caminho, ele encontrá diversos inimigos , além de tentar achar a fonte do problema.\n\nPressione Enter para continuar'
-texto2 = '                  Level 1-2\n\nGeraldo percebe que os maiores rastros de energia percorrem por veias de cobre, seguindo as veias de cobre,nosso herói encontrará algo inesperado.\n\nPressione Enter para continuar'
-texto3 = '                  Level 2-1\n\nApós com sucesso trazer energia de volta para a região de boros, Geraldo caminha a proxima cidade chamada Remsey onde existe o epicentro de fabricas da regiao de boros. Geraldo irá a busca do motivo do surgimento de "fantasmas" pela cidade.\n\nPressione Enter para continuar'
-texto4 = '                  Level 2-2\n\nGeraldo descobre que algo esta reunindo todos gases da cidade em seu centro. Geraldo se encaminhará ao centro da cidade derrotando seus inimigos para resolver a condição dos gases, assim fazendo todas fabricas rertonarem ao seus estados padrões.\n\nPressione Enter para continuar'
+texto0 = "Boros depende do equilíbrio entre suas cidades-satélites. Quando a crise da meia-vida rompe esse equilíbrio, a capital começa a ruir. Geraldo, um cavalo engenheiro químico, parte para descobrir o que está acontecendo.\n\nAprenda a se mover, pular e atirar antes de seguir para Tesla."
+texto1 = "Tesla abastece Boros com energia elétrica. Agora, o fornecimento falha. Geraldo segue até a cidade e enfrenta os inimigos no caminho para descobrir por que a energia deixou de chegar à capital."
+texto2 = "Em Tesla, Geraldo percebe que os rastros de energia se concentram em veias de cobre. Ele segue esse caminho para descobrir o que está desviando a energia de Boros."
+texto3 = "Com a energia restabelecida, Geraldo segue para Remsey, o centro industrial de Boros. As fábricas da cidade foram tomadas por aparições. Ele precisa investigar de onde esses fantasmas vêm."
+texto4 = "Geraldo descobre que algo está concentrando os gases das fábricas no centro de Remsey. Para impedir que a cidade pare de vez, ele precisa atravessar a área e chegar à fonte da concentração."
 
 level_0= {
     'terrain': '../levels/1/level_0_terrain.csv',
@@ -14,6 +14,7 @@ level_0= {
     'node_pos': (600,352),
     'unlock': 1,
     'node_graphics':'../levels/overworld/level_0/',
+    'title': 'Tutorial: A crise da meia-vida',
     'level_text': texto0
     }  
 level_1= {
@@ -26,6 +27,7 @@ level_1= {
     'node_pos': (780,352),
     'unlock': 2,
     'node_graphics':'../levels/overworld/level_1/',
+    'title': 'Tesla: A fonte de energia',
     'level_text': texto1
     }  
 level_2= {
@@ -38,6 +40,7 @@ level_2= {
     'node_pos': (600,252),
     'unlock': 3,
     'node_graphics':'../levels/overworld/level_2/',
+    'title': 'Tesla: Veias de cobre',
     'level_text': texto2
     }  
 level_3= {
@@ -50,6 +53,7 @@ level_3= {
     'node_pos': (265,352),
     'unlock': 4,
     'node_graphics':'../levels/overworld/level_3',
+    'title': 'Remsey: As fábricas',
     'level_text': texto3
     }  
 
@@ -63,6 +67,7 @@ level_4= {
     'node_pos': (600,552),
     'unlock': 4,
     'node_graphics':'../levels/overworld/level_4',
+    'title': 'Remsey: O centro da crise',
     'level_text': texto4
     }  
 

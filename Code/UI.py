@@ -19,20 +19,18 @@ class UI:
         pygame.draw.rect(self.display_surface, '#dc4949',health_bar_rect)
 
 class Screen_Text:
-    def __init__(self,surface):
+    def __init__(self, surface):
         self.display_surface = surface
-        text = "Utilize -> para selecionar o próximo nível"
-        self.font = pygame.font.Font(None,20)
-        self.text_surf = self.font.render(text,True,'White')
-        self.text_rect = self.text_surf.get_rect(center = (200,500))
-        text1 = "Utilize <- para voltar ao nível anterior"
-        self.text_surf1 = self.font.render(text1,True,'White')
-        self.text_rect1 = self.text_surf.get_rect(center = (200,550))
-        text2= "Aperte espaço para selecionar o nível"
-        self.text_surf2 = self.font.render(text2,True,'White')
-        self.text_rect2 = self.text_surf.get_rect(center = (200,600))
+        self.font = pygame.font.Font(None, 32)
+        self.hint_font = pygame.font.Font(None, 24)
 
-    def show_text(self):
-        self.display_surface.blit(self.text_surf, self.text_rect)
-        self.display_surface.blit(self.text_surf1, self.text_rect1)
-        self.display_surface.blit(self.text_surf2, self.text_rect2)
+    def show_text(self, title, chapter, unlocked_count, total):
+        width, height = self.display_surface.get_size()
+        pygame.draw.rect(self.display_surface, '#29223c', (30, height - 100, width - 60, 76), border_radius=12)
+        heading = self.font.render(f'{chapter + 1}/{total} · {title}', True, '#ffcf83')
+        hint = self.hint_font.render(
+            f'{unlocked_count} de {total} disponíveis  |  A/D ou setas: navegar  |  Espaço: entrar',
+            True, '#f3edf7',
+        )
+        self.display_surface.blit(heading, (54, height - 88))
+        self.display_surface.blit(hint, (54, height - 54))

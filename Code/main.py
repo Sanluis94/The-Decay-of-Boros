@@ -61,7 +61,8 @@ class Game:
     def run(self):
         if self.status == 'overworld':
             self.overworld.run()
-            self.text_over.show_text()
+            index = self.overworld.current_level
+            self.text_over.show_text(levels[index]['title'], index, self.max_level + 1, len(levels))
         elif self.status == 'text':
             self.text.run()
         else:

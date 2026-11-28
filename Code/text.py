@@ -27,39 +27,42 @@ class Text:
         self.display_surface = surface
         self.current_level = current_level
         level_data = levels[self.current_level]
-        self.text = level_data['level_text']
-        self.status = 'text'
-        self.font = pygame.font.Font(None,40)
+        self.title = level_data['title']
+        self.title_font = pygame.font.Font(None, 58)
+        self.font = pygame.font.Font(None, 34)
+        self.lines = tuple(self.wrap_lines(level_data['level_text'], 660))
         self.narrator_sprites = pygame.sprite.Group()
-        self.narrator = Narrator(750,300)
+        self.narrator = Narrator(810,244)
         self.narrator_sprites.add(self.narrator)
 
-    def display_text(self,surface, text, pos, font, color):
-        self.text = text
-        collection = [word.split(' ') for word in self.text.splitlines()]
-        space = font.size(' ')[0]
-        x,y = pos
-        for lines in collection:
-            for words in lines:
-                word_surface = font.render(words, True, color)
-                word_width , word_height = word_surface.get_size()
-                if x + word_width >= 1000:
-                    x = pos[0]
-                    y += word_height
-                surface.blit(word_surface, (x,y))
-                x += word_width + space
-            x = pos[0]
-            y += word_height
-        
+    def wrap_lines(self, message, max_width):
+        for paragraph in message.split('\n\n'):
+            line = ''
+            for word in paragraph.split():
+                candidate = f'{line} {word}'.strip()
+                if line and self.font.size(candidate)[0] > max_width:
+                    yield line
+                    line = word
+                else:
+                    line = candidate
+            if line:
+                yield line
+            yield ''
 
     def handle_key(self, key):
         if key == pygame.K_RETURN:
             self.create_level(self.current_level)
 
     def run(self):
-        self.display_surface.fill((0,0,0))
-        self.display_text(self.display_surface,self.text,(200,20),self.font,'White')
+        self.display_surface.fill('#171322')
+        width, height = self.display_surface.get_size()
+        pygame.draw.rect(self.display_surface, '#29223c', (62, 56, width - 124, height - 112), border_radius=16)
+        title = self.title_font.render(self.title, True, '#ffcf83')
+        self.display_surface.blit(title, (104, 102))
+        for index, line in enumerate(self.lines):
+            if line:
+                self.display_surface.blit(self.font.render(line, True, '#f3edf7'), (104, 190 + index * 38))
         self.narrator_sprites.draw(self.display_surface)
         self.narrator.update()
-
-
+        hint = self.font.render('Enter: começar  |  Esc: voltar ao menu', True, '#c9b9dc')
+        self.display_surface.blit(hint, (104, height - 115))
