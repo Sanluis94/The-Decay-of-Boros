@@ -52,13 +52,11 @@ class Text:
             y += word_height
         
 
-    def get_input(self):
-        keys = pygame.key.get_pressed()
-        if keys[pygame.K_RETURN] and self.status == 'text':
+    def handle_key(self, key):
+        if key == pygame.K_RETURN:
             self.create_level(self.current_level)
 
     def run(self):
-        self.get_input()
         self.display_surface.fill((0,0,0))
         self.display_text(self.display_surface,self.text,(200,20),self.font,'White')
         self.narrator_sprites.draw(self.display_surface)

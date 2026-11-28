@@ -67,42 +67,31 @@ class Overworld:
         icon_sprite = Icon(self.nodes.sprites()[self.current_level].rect.center)
         self.icon.add(icon_sprite)
 
-    def input(self):
-        keys = pygame.key.get_pressed()
-
-        if not self.moving:
-            if (keys[pygame.K_RIGHT] or keys[pygame.K_d]) and self.current_level < self.max_level:
-                self.move_direction = self.get_movement_data('next')
-                self.current_level += 1
+    def handle_key(self, key):
+        if self.moving:
+            return
+        step = {pygame.K_RIGHT: 1, pygame.K_d: 1, pygame.K_LEFT: -1, pygame.K_a: -1}.get(key)
+        if step is not None:
+            target = self.current_level + step
+            if 0 <= target <= self.max_level:
+                self.current_level = target
+                end = pygame.Vector2(self.nodes.sprites()[target].rect.center)
+                self.move_direction = (end - self.icon.sprite.pos).normalize()
                 self.moving = True
-            if (keys[pygame.K_LEFT] or keys[pygame.K_a]) and self.current_level > 0:
-                self.move_direction = self.get_movement_data('previous')
-                self.current_level -= 1
-                self.moving = True
-            if keys[pygame.K_SPACE]:
-                self.create_text(self.current_level)
-
-    def get_movement_data(self,target):
-        start = pygame.math.Vector2(self.nodes.sprites()[self.current_level].rect.center)
-        
-        if target == 'next':
-            end = pygame.math.Vector2(self.nodes.sprites()[self.current_level + 1].rect.center)
-        else:
-             end = pygame.math.Vector2(self.nodes.sprites()[self.current_level - 1].rect.center)
-
-        return(end - start).normalize()
+        elif key == pygame.K_SPACE:
+            self.create_text(self.current_level)
 
     def update_icon_pos(self):
         if self.moving and self.move_direction:
             self.icon.sprite.pos += self.move_direction * self.speed
             target_node = self.nodes.sprites()[self.current_level]
             if target_node.detection_zone.collidepoint(self.icon.sprite.pos):
+                self.icon.sprite.pos = pygame.Vector2(target_node.rect.center)
                 self.moving = False
                 self.move_direction = pygame.math.Vector2(0,0)
 
 
     def run(self):
-        self.input()
         self.update_icon_pos()
         self.icon.update()
         self.nodes.update()

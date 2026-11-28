@@ -52,6 +52,12 @@ class Game:
             self.cur_health = self.max_health
             self.create_overworld(self.level.current_level, self.max_level)
 
+    def handle_key(self, key):
+        if self.status == 'overworld':
+            self.overworld.handle_key(key)
+        elif self.status == 'text':
+            self.text.handle_key(key)
+
     def run(self):
         if self.status == 'overworld':
             self.overworld.run()
@@ -101,7 +107,10 @@ class menu():
             if event.type == pygame.QUIT:
                 self.running, self.playing = False, False
                 self.curr_menu.run_display = False
+                return
             if event.type == pygame.KEYDOWN:
+                if self.playing and event.key != pygame.K_ESCAPE and not self.BACK_KEY:
+                    self.game.handle_key(event.key)
                 if event.key == pygame.K_RETURN:
                     self.START_KEY = True
                 if event.key == pygame.K_ESCAPE:
