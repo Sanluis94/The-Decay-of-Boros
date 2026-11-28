@@ -13,8 +13,8 @@ class UI:
 
     def show_health(self,current,full):
         self.display_surface.blit(self.health_bar,(20,10))
-        current_health_ratio = current / full
-        current_bar_width = self.bar_max_width * current_health_ratio
+        current_health_ratio = max(0, min(1, current / full)) if full > 0 else 0
+        current_bar_width = round(self.bar_max_width * current_health_ratio)
         health_bar_rect = pygame.Rect(self.health_bar_topleft, (current_bar_width,self.bar_height))
         pygame.draw.rect(self.display_surface, '#dc4949',health_bar_rect)
 

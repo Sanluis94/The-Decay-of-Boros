@@ -41,7 +41,7 @@ class Game:
         self.display = Text(self.display_surface)
 
     def change_health(self,amount):
-        self.cur_health += amount
+        self.cur_health = max(0, min(self.max_health, self.cur_health + amount))
 
     def check_game_over(self):
         if self.cur_health <= 0:
