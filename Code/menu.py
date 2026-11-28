@@ -14,6 +14,7 @@ class Menu():
     def blit_screen(self):
         self.game.window.blit(self.game.display, (0, 0))
         pygame.display.update()
+        self.game.clock.tick(60)
         self.game.reset_keys()
 
 class MainMenu(Menu):
@@ -52,7 +53,7 @@ class MainMenu(Menu):
                 self.state = 'Jogar'
         elif self.game.UP_KEY:
             if self.state == 'Jogar':
-                self.cursor_rect.midtop = (self.optionsx + self.offset, self.optionsy)
+                self.cursor_rect.midtop = (self.creditsx + self.offset, self.creditsy)
                 self.state = 'Creditos'
             elif self.state == 'Opcoes':
                 self.cursor_rect.midtop = (self.startx + self.offset, self.starty)
