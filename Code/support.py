@@ -1,18 +1,20 @@
-from os import walk
+from pathlib import Path
+import re
 import pygame
 from csv import reader
 from config import tile_size
 
-def import_folder(path): #Função que permite importar pastas com informações do personagem e converter suas informações para serem usadas em código
-    surface_list = []
+def _frame_order(path):
+    parts = re.split(r'(\d+)', path.as_posix().casefold())
+    return [int(part) if index % 2 else part for index, part in enumerate(parts)]
 
-    for __,__,img_files in walk(path):
-        for image in img_files:
-            full_path = path + '/' + image
-            image_surf = pygame.image.load(full_path).convert_alpha()
-            surface_list.append(image_surf)
 
-    return surface_list
+def import_folder(path):
+    frames = (frame for frame in Path(path).rglob('*')
+              if frame.is_file() and frame.suffix.lower() in {'.png', '.jpg', '.jpeg', '.bmp', '.gif'})
+    return [pygame.image.load(str(frame)).convert_alpha()
+            for frame in sorted(frames, key=_frame_order)]
+
 
 def import_csv_layout(path):
     terrain_map = []
